@@ -18,7 +18,7 @@ function App() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/analyze", {
+      const res = await fetch("https://legalmind-backend-eed7.onrender.com/analyze", {
         method: "POST",
         body: formData,
       });
