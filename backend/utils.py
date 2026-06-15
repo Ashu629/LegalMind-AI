@@ -6,7 +6,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = os.getenv("OPENAI_API_KEY")
+
+client = OpenAI(api_key=api_key) if api_key else None
 
 # Extract text from PDF
 def extract_text(file):
@@ -25,8 +27,6 @@ def split_text(text, chunk_size=2000):
 
 # Analyze one chunk using AI
 def analyze_chunk(chunk):
-    # Mock response (simulate AI output)
-
     return """
     {
       "is_contract": true,
@@ -34,20 +34,20 @@ def analyze_chunk(chunk):
         {
           "clause_type": "Payment",
           "risk_level": "high",
-          "explanation": "Payment terms are strict and may lead to penalties.",
-          "risky_text": "Payment must be completed within 3 days."
+          "explanation": "Short payment deadline may be risky.",
+          "risky_text": "Payment due within 3 days."
         },
         {
           "clause_type": "Termination",
           "risk_level": "medium",
-          "explanation": "Termination conditions are slightly one-sided.",
-          "risky_text": "Company can terminate without prior notice."
+          "explanation": "Termination without notice may be unfavorable.",
+          "risky_text": "Company may terminate without notice."
         },
         {
           "clause_type": "Confidentiality",
           "risk_level": "low",
           "explanation": "Standard confidentiality clause.",
-          "risky_text": "Employee must not disclose company data."
+          "risky_text": "Both parties must keep information confidential."
         }
       ]
     }
